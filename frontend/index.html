@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoG - Document web generator</title>
+    <link rel="icon" type="image/svg+xml" href="icon/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="topline">
+            
+            <div class="topline-left">
+                <input type="checkbox" id="navToggle" class="visually-hidden" aria-hidden="true">
+                <label for="navToggle" class="hamburger-btn">☰</label>
+                
+                <nav class="tabs side-drawer" aria-label="Main Tabs">
+                    <div class="drawer-header">
+                        <span class="drawer-title">Meniu DoG</span>
+                        <label for="navToggle" class="close-drawer">✕</label>
+                    </div>
+                    <ul class="tabs-list">
+                        <li><button type="button" id="btnNavMain" class="tab-link">Acasă</button></li>
+                        <li><button type="button" id="btnNavTemplates" class="tab-link">Șabloane</button></li>
+                        <li><button type="button" id="btnNavAbout" class="tab-link">Despre</button></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="topline-center">
+                <h1 class="topline-title">
+                    <span class="title-short">DoG</span>
+                    <span class="title-long">Document web generator (DoG)</span>
+                </h1>
+            </div>
+
+            <div class="topline-right">
+                <nav id="mainNav" class="topbar" aria-label="Account">
+                    <div class="account-menu">
+                        <input type="checkbox" id="acctToggle" class="visually-hidden" aria-hidden="true">
+                        <button type="button" class="acct-label" aria-haspopup="true" aria-expanded="false" onclick="document.getElementById('acctToggle').click()">
+                            <span id="headerUserName">Cont</span>
+                            <span class="chev">▾</span>
+                        </button>
+                        <div class="acct-dropdown" role="menu" aria-label="Account menu">
+                            <button id="btnAdminPanel" class="btn d-none">Panou admin</button>
+                            <button id="btnLogout" class="btn">Deconectare</button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+        </div>
+    </header>
+
+    <main id="app-container">
+        
+        <section id="view-auth">
+            <h2>Autentificare sistem</h2>
+            <div id="authMessage" class="auth-message"></div>
+
+            <input type="checkbox" id="showRegister" class="visually-hidden" aria-hidden="true">
+            <div class="auth-wrapper">
+                <article class="auth-panel register-panel">
+                    <div class="card-body">
+                        <form id="registerForm" class="form-container">
+                            <h3>Cont nou</h3>
+                            <div class="form-group">
+                                <label for="regUsername">Nume utilizator:</label>
+                                <input type="text" id="regUsername" required pattern="[a-zA-Z0-9_]{3,20}">
+                            </div>
+                            <div class="form-group">
+                                <label for="regEmail">Adresă de email:</label>
+                                <input type="email" id="regEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword">Parolă:</label>
+                                <input type="password" id="regPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="regConfirmPassword">Confirmare parolă:</label>
+                                <input type="password" id="regConfirmPassword" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn">Inregistrează-te</button>
+                            <p class="toggle-note">
+                                <label for="showRegister" class="toggle-link">Ai deja cont? Autentifică-te</label>
+                            </p>
+                        </form>
+                    </div>
+                </article>
+                <article class="auth-panel login-panel">
+                    <div class="card-body">
+                        <form id="loginForm" class="form-container">
+                            <h3>Logare</h3>
+                            <div class="form-group">
+                                <label for="loginEmail">Adresă de email:</label>
+                                <input type="email" id="loginEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Parolă:</label>
+                                <input type="password" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn">Intră în cont</button>
+
+                            <p class="toggle-note">
+                                <label for="showRegister" class="toggle-link show-register">Nu ai cont? Creează unul!</label>
+                            </p>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <section id="view-dashboard" class="d-none">
+            <h2>Bun venit, <span id="userNameDisplay">Utilizator</span>!</h2>
+
+            <div class="dashboard-grid">
+                <article class="dashboard-card">
+                    <h3>Machetele mele</h3>
+                    <div class="card-body">
+                        <p>Salvează o nouă machetă în format HTML pentru utilizări ulterioare.</p>
+                        <form id="templateForm" class="form-container">
+                            <div class="form-group">
+                                <label for="tplName">Nume machetă:</label>
+                                <input type="text" id="tplName" placeholder="Ex: adeverinta.twig" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tplContent">Conținut machetă:</label>
+                                <textarea id="tplContent" rows="5" placeholder="Scurt conținut text sau HTML..." required></textarea>
+                                <div class="or-divider">- sau -</div>
+                                <input type="file" id="tplFileInput" accept=".html,.twig,.txt" style="display:none">
+                                <button type="button" class="btn btn-file-pick" id="tplFileBtn">Alege fișier</button>
+                            </div>
+                            <div class="form-group">
+                                <label for="tplDesc">Descriere:</label>
+                                <input type="text" id="tplDesc" placeholder="Ex: Machetă pentru adeverință de angajare" required>
+                            </div>
+                            <button id="btnCreateTemplate" type="submit" class="btn">Creează machetă nouă</button>
+                        </form>
+                    </div>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Procesare Date CSV / JSON</h3>
+                    <div class="card-body">
+                        <p>Incarcă un fișier CSV / JSON cu datele oamenilor pentru a genera automat PDF-urile</p>
+                        <form id="csvUploadForm" class="form-container">
+
+                            <div class="form-group">
+                                <label for="csvTemplateSelect">Alege macheta pentru generare:</label>
+                                <select id="csvTemplateSelect" required>
+                                    <option value="" disabled selected>Se incarcă machetele...</option>
+                                </select>
+                            </div>
+
+                            <div id="templateRequirements" class="form-group d-none">
+                                <small>
+                                    <strong>Câmpuri necesare:</strong> Fișierul tău trebuie să conțină următoarele câmpuri:
+                                    <br>
+                                    <span id="requiredHeadersList"></span>
+                                    <br>
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="csvTextInput">Conținut CSV / JSON:</label>
+                                <textarea id="csvTextInput" class="csv-textarea" rows="6" placeholder="Lipește sau scrie conținutul CSV / JSON aici..." required></textarea>                                
+                                <div class="or-divider">- sau -</div>
+                                
+                                <input type="file" id="csvFile" accept=".csv,.json" style="display:none">
+                                <button type="button" class="btn btn-file-pick" id="csvFileBtn">Alege fișier CSV / JSON</button>
+                            </div>
+
+                            <button id="btnUploadCSV" type="submit" class="btn">Procesează și generează PDF-uri</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+
+            <div id="apiResponse" class="response-box d-none"></div>
+        </section>
+
+        <section id="view-templates" class="d-none"> 
+        <div class="templates-header">
+        <h2>Șabloane: <span id="templatesTotalCount">0</span></h2>
+        </div>
+
+        <div id="templatesList" class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Șabloanele mele: <span id="ownTemplatesCount">0</span></h3>
+                <div class="card-body">
+                    <ul id="ownTemplatesList" class="admin-list"></ul>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Restul șabloanelor: <span id="otherTemplatesCount">0</span></h3>
+                <div class="card-body">
+                    <ul id="otherTemplatesList" class="admin-list"></ul>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section id="view-about" class="d-none">
+            <h2>Informații despre aplicație</h2>
+            <p>Aplicația este un generator de PDF-uri și editor bazat pe șabloane HTML.</p>
+        </section>
+
+        <section id="view-edit-template" class="d-none">
+            <h2>Editează șablonul</h2>
+            <div class="form-container">
+        
+                <div class="form-group">
+                    <label for="editTemplateName">Nume machetă:</label>
+                    <input type="text" id="editTemplateName"> 
+                </div>
+
+                <div class="form-group">
+                    <label for="editTemplateContent">Cod HTML:</label>
+                    <textarea id="editTemplateContent" rows="15"></textarea> 
+                </div>
+
+                <button class="btn" id="btnSaveEdit">Salvează modificările</button>
+            </div>
+        </section>
+
+        <section id="view-admin" class="d-none">
+            <h2>Panou administrare</h2>
+
+            <div class="dashboard-grid">
+                
+                <div class="dashboard-card">
+                    <h3>Utilizatori: <span id="usersCount">0</span></h3>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <input type="text" id="adminUsersFilter" placeholder="Filtreaza utilizatorii...">
+                        </div>
+                        <ul id="adminUsersList" class="admin-list"></ul>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Machete: <span id="templatesCount">0</span></h3>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <input type="text" id="adminTemplatesFilter" placeholder="Filtreaza machetele...">
+                        </div>
+                        <ul id="adminTemplatesList" class="admin-list"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    <div id="templatePreviewModal" class="modal d-none" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="templatePreviewTitle">
+            <div class="modal-header">
+                <h3 id="templatePreviewTitle">Previzualizare machetă</h3>
+                <button type="button" class="btn btn-modal-close" id="closeTemplatePreview">Închide</button>
+            </div>
+            <div class="modal-body">
+                <pre id="templatePreviewContent"></pre>
+            </div>
+        </div>
+    </div>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

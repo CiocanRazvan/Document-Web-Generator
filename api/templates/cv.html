@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Curriculum Vitae - {{ candidat_nume }}</title>
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; line-height: 1.4; color: #333333; }
+    
+    .container { width: 100%; }
+    .header-table { width: 100%; margin-bottom: 20pt; border: none; }
+    .header-table td { vertical-align: middle; border: none; }
+    
+    .candidate-name { font-size: 24pt; color: #1a252f; font-weight: bold; text-transform: uppercase; }
+    .candidate-title { font-size: 13pt; color: #34495e; font-weight: bold; margin-top: 2pt; text-transform: uppercase; letter-spacing: 0.5pt; }
+    .contact-details { text-align: right; font-size: 9.5pt; color: #555555; line-height: 1.5; }
+    
+    .section-title { font-size: 11pt; font-weight: bold; color: #2c3e50; text-transform: uppercase; margin-top: 15pt; margin-bottom: 8pt; border-bottom: 2px solid #2c3e50; padding-bottom: 3pt; }
+    
+    .profile-text { font-size: 9.5pt; text-align: justify; color: #444444; }
+    
+    .cv-table { width: 100%; border-collapse: collapse; margin-bottom: 5pt; }
+    .cv-table td { padding: 4pt 0; vertical-align: top; font-size: 9.5pt; }
+    .cv-table .left-col { width: 25%; font-weight: bold; color: #34495e; }
+    .cv-table .right-col { width: 75%; }
+    
+    .item-title { font-weight: bold; color: #1a252f; font-size: 10pt; }
+    .item-subtitle { font-style: italic; color: #7f8c8d; margin-bottom: 4pt; }
+    .item-description { color: #555555; text-align: justify; }
+    
+    .skills-list { font-size: 9.5pt; color: #333333; }
+    .skills-list strong { color: #2c3e50; }
+    
+    .footer { margin-top: 30pt; border-top: 1px solid #bdc3c7; padding-top: 10pt; font-size: 8.5pt; color: #7f8c8d; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <table class="header-table">
+      <tr>
+        <td style="width: 60%;">
+          <div class="candidate-name">{{ candidat_nume }}</div>
+          <div class="candidate-title">{{ candidat_titlu }}</div>
+        </td>
+        <td style="width: 40%;" class="contact-details">
+          Telefon: <strong>{{ candidat_telefon }}</strong><br>
+          Email: <strong>{{ candidat_email | lower }}</strong><br>
+          Locație: <strong>{{ candidat_oras }}</strong>
+          {% if candidat_website %}
+            <br>Portofoliu: <strong>{{ candidat_website }}</strong>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+
+    <div class="section-title">Profil Profesional</div>
+    <div class="profile-text">
+      {{ candidat_descriere }}
+    </div>
+
+    <div class="section-title">Experiență Profesională</div>
+    {% for exp in experiente %}
+    <table class="cv-table" style="margin-bottom: 10pt;">
+      <tr>
+        <td class="left-col">{{ exp_perioada }}</td>
+        <td class="right-col">
+          <div class="item-title">{{ exp_functie }}</div>
+          <div class="item-subtitle">{{ exp_companie }} | {{ exp_locatie }}</div>
+          <div class="item-description">{{ exp_detalii }}</div>
+        </td>
+      </tr>
+    </table>
+    {% endfor %}
+
+    <div class="section-title">Educație și Formare</div>
+    {% for edu in educatie %}
+    <table class="cv-table" style="margin-bottom: 8pt;">
+      <tr>
+        <td class="left-col">{{ edu_perioada }}</td>
+        <td class="right-col">
+          <div class="item-title">{{ edu_calificare }}</div>
+          <div class="item-subtitle">{{ edu_institutie }} | {{ edu_locatie }}</div>
+          {% if edu_detalii %}
+            <div class="item-description">{{ edu_detalii }}</div>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+    {% endfor %}
+
+    <div class="section-title">Competențe și Abilități</div>
+    <div class="skills-list">
+      <table class="cv-table">
+        {% for abilitate in competente %}
+        <tr>
+          <td class="left-col" style="padding: 2pt 0;">{{ abilitate_categorie }}:</td>
+          <td class="right-col" style="padding: 2pt 0;">{{ abilitate_valoare }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    {% if limbi_straine %}
+    <div class="section-title">Limbi Străine</div>
+    <div class="profile-text">
+      {{ limbi_straine }}
+    </div>
+    {% endif %}
+
+    <div class="footer">
+      Document generat automat prin sistemul <strong>Dog App</strong> la data de {{ date('d-m-Y') }}.<br>
+      Sesiune securizată cod: {{ rand(100000, 999999) }}
+    </div>
+
+  </div>
+
+</body>
+</html>

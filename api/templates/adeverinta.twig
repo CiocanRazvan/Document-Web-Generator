@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Adeverință de Salariat</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            margin: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .header p {
+            margin: 0;
+            color: #666;
+            font-style: italic;
+        }
+        .content {
+            text-align: justify;
+            margin-bottom: 60px;
+        }
+        .highlight {
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 100px;
+            display: table;
+            width: 100%;
+        }
+        .footer-col {
+            display: table-cell;
+            width: 50%;
+        }
+        .footer-right {
+            text-align: right;
+        }
+        .status-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Adeverință de Salariat</h1>
+        <p>Generată automat prin platforma DoG</p>
+    </div>
+
+    <div class="content">
+        <p>Prin prezenta se adeverește că domnul/doamna <span class="highlight">{{ nume }}</span> este angajatul societății noastre, în baza unui contract individual de muncă, începând cu data de <span class="highlight">{{ data_angajare|date("d.m.Y") }}</span>.</p>
+        
+        <p>La data prezentei, salariatul are un salariu net de <span class="highlight">{{ salariu }} RON</span>.</p>
+
+        <div class="status-box">
+            <strong>Beneficii conform politicii interne (2026):</strong><br>
+            {% if salariu > 8000 %}
+                Status: Angajatul are dreptul la <span class="highlight">mașină de serviciu</span> și pachet premium.
+            {% else %}
+                Status: Angajatul beneficiază de pachetul standard de servicii.
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-col">
+            <p>Data emiterii:<br><span class="highlight">{{ "now"|date("d.m.Y") }}</span></p>
+        </div>
+        <div class="footer-col footer-right">
+            <p>Conducerea societății,<br>____________________</p>
+        </div>
+    </div>
+
+</body>
+</html>

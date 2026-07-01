@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Web Generator — Documentație</title>
+  <link rel="stylesheet" href="css/documentatie.css">
+
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ═══════════════ COVER ═══════════════ -->
+  <header class="cover">
+    <h1>Document Web Generator</h1>
+    <p class="authors">Ciocan Răzvan-Gabriel &amp; Teodor Țibuleac</p>
+    <p class="grupa">Grupa: A2</p>
+  </header>
+
+  <!-- ═══════════════ TOC ═══════════════ -->
+  <nav class="toc" aria-label="Cuprins">
+    <h2>Cuprins</h2>
+    <ol>
+      <li><a href="#s1">Introducere</a></li>
+      <li><a href="#s2">Descriere generală</a></li>
+      <li><a href="#s3">Cerințe funcționale</a></li>
+      <li><a href="#s4">Cerințe nefuncționale</a></li>
+      <li><a href="#s5">Cazuri de utilizare</a></li>
+      <li><a href="#s6">Modelul datelor</a></li>
+      <li><a href="#s7">Arhitectura sistemului</a></li>
+      <li><a href="#s8">Diagrame</a></li>
+      <li><a href="#s9">Interfața utilizator</a></li>
+      <li><a href="#s10">Dependențe externe</a></li>
+      <li><a href="#s11">Constrângeri și presupuneri</a></li>
+      <li><a href="#s12">Glosar</a></li>
+    </ol>
+  </nav>
+
+  <!-- ═══════════════ S1 — Introducere ═══════════════ -->
+  <section id="s1">
+    <h2 class="section-title">Introducere</h2>
+
+    <h3>1.1 Scopul documentului</h3>
+    <p>Acest document constituie Specificația de Cerințe Software (SRS) pentru aplicația web <strong>DoG — Document Web Generator</strong>. El descrie cerințele funcționale și nefuncționale ale sistemului, interacțiunile cu utilizatorul, arhitectura de ansamblu și modelul de date. Documentul se adresează echipei de dezvoltare, evaluatorilor academici și oricăror alte părți interesate care doresc să înțeleagă sau să extindă sistemul.</p>
+
+    <h3>1.2 Domeniul de aplicare al produsului</h3>
+    <p>DoG este o platformă web de generare a documentelor PDF în masă, pornind de la <em>șabloane HTML cu variabile dinamice</em> și <em>fișiere CSV sau JSON</em> care conțin datele concrete. Sistemul permite utilizatorilor autentificați să creeze și să gestioneze șabloane, să încarce fișiere CSV/JSON și să obțină automat o arhivă ZIP cu câte un document PDF generat pentru fiecare înregistrare din fișier.</p>
+    <p>Produsul se adresează utilizatorilor care trebuie să producă documente repetitive personalizate (adeverințe, contracte, certificate, rapoarte individuale) fără a recurge la procesarea manuală.</p>
+
+    <h3>1.3 Definiții, acronime, abrevieri</h3>
+    <p>Vezi <a href="#s12">Glosarul</a> din Secțiunea 12.</p>
+
+    <h3>1.4 Referințe</h3>
+    <ul class="plain">
+      <li>IEEE Std 830-1998 — <em>Recommended Practice for Software Requirements Specifications</em></li>
+      <li><a href="https://c4model.com/" target="_blank">C4 Model for Software Architecture</a></li>
+      <li>RFC 7519 — JSON Web Token (JWT)</li>
+      <li><a href="https://dompdf.github.io/" target="_blank">Dompdf Documentation</a></li>
+      <li><a href="https://www.php.net/manual/en/book.json.php" target="_blank">PHP JSON Extension</a></li>
+    </ul>
+
+    <h3>1.5 Prezentare generală a documentului</h3>
+    <p>Secțiunile 2–3 descriu contextul și funcționalitățile principale. Secțiunile 4–5 detaliază cerințele nefuncționale și cazurile de utilizare. Secțiunile 6–8 tratează modelul de date, arhitectura și diagramele. Secțiunile 9–12 acoperă interfața, dependențele, constrângerile și glosarul.</p>
+  </section>
+
+  <!-- ═══════════════ S2 — Descriere generală ═══════════════ -->
+  <section id="s2">
+    <h2 class="section-title">Descriere generală</h2>
+
+    <h3>2.1 Perspectiva produsului</h3>
+    <p>DoG este o aplicație web independentă, cu arhitectură client–server. Componenta server este un API REST scris în PHP 8 organizat pe principiul MVC, care expune endpoint-uri JSON consumate de o interfață HTML/CSS/JS pură (Single-Page Application). Persistența se realizează printr-o bază de date PostgreSQL. Nu există dependențe față de alte sisteme externe în afara bibliotecilor open-source incluse prin Composer.</p>
+
+    <h3>2.2 Funcțiile produsului (rezumat)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Cod</th><th>Funcționalitate</th><th>Actor principal</th></tr></thead>
+        <tbody>
+          <tr><td>F-01</td><td>Înregistrare și autentificare utilizatori cu JWT</td><td>Vizitator</td></tr>
+          <tr><td>F-02</td><td>Creare șabloane HTML cu variabile dinamice</td><td>Utilizator</td></tr>
+          <tr><td>F-03</td><td>Editare și ștergere șabloane proprii</td><td>Utilizator</td></tr>
+          <tr><td>F-04</td><td>Vizualizare șabloane proprii și ale altor utilizatori</td><td>Utilizator</td></tr>
+          <tr><td>F-05</td><td>Import CSV <strong>sau JSON</strong> și generare PDF în masă (ZIP) — detectare automată a tipului de fișier</td><td>Utilizator</td></tr>
+          <tr><td>F-06</td><td>Generare PDF individual dintr-un șablon și variabile JSON</td><td>Utilizator</td></tr>
+          <tr><td>F-07</td><td>Export șabloane în format JSON sau CSV</td><td>Utilizator</td></tr>
+          <tr><td>F-08</td><td>Generare date mock (MockarooService) — date românești fictive</td><td>Utilizator / Dev</td></tr>
+          <tr><td>F-09</td><td>Panou de administrare: vizualizare/filtrare/dezactivare utilizatori</td><td>Administrator</td></tr>
+          <tr><td>F-10</td><td>Panou de administrare: vizualizare/ștergere orice șablon</td><td>Administrator</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 Caracteristicile utilizatorilor</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Rol</th><th>Descriere</th><th>Privilegii cheie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Vizitator</strong></td><td>Utilizator neautentificat; poate accesa landing-ul și formularul de logare/înregistrare.</td><td>Înregistrare, Autentificare</td></tr>
+          <tr><td><strong>Utilizator</strong></td><td>Cont activ cu rol <code>user</code>; poate gestiona propriile șabloane și genera documente.</td><td>CRUD șabloane proprii, Generare PDF, Import CSV/JSON</td></tr>
+          <tr><td><strong>Administrator</strong></td><td>Cont cu rol <code>admin</code>; are vizibilitate completă asupra tuturor utilizatorilor și șabloanelor.</td><td>Toate privilegiile utilizatorului + gestionare globală</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.4 Constrângeri de operare</h3>
+    <p>Aplicația necesită un server web Apache cu PHP 8.1+, extensia <code>pdo_pgsql</code>, extensia <code>intl</code> (pentru <code>NumberFormatter</code>), extensia <code>zip</code>, extensia <code>mbstring</code>, PostgreSQL 14+ și acces la sistemul de fișiere temporare al serverului. Clientul necesită un browser modern cu suport JavaScript ES2020+.</p>
+
+    <h3>2.5 Ipoteze și dependențe</h3>
+    <p>Se presupune că fișierul <code>.env</code> există la rădăcina proiectului și conține valorile corecte pentru variabilele de mediu obligatorii (<code>DB_HOST</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, <code>JWT_SECRET</code>, <code>JWT_EXPIRATION</code>). Dacă oricare dintre aceste valori lipsește, sistemul returnează un răspuns HTTP 500 cu mesaj explicativ.</p>
+  </section>
+
+  <!-- ═══════════════ S3 — Cerințe funcționale ═══════════════ -->
+  <section id="s3">
+    <h2 class="section-title">Cerințe funcționale</h2>
+
+    <h3>3.1 Autentificare și gestionare conturi</h3>
+
+    <div class="req">
+      <div class="rid">RF-01</div>
+      <p>Sistemul <strong>trebuie</strong> să permită unui vizitator să creeze un cont nou furnizând un username unic (3–20 caractere alfanumerice, validat prin atribut <code>pattern</code> HTML), o adresă de email validă și o parolă de minim 8 caractere. Parola este stocată exclusiv sub formă de hash bcrypt.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-02</div>
+      <p>Sistemul <strong>trebuie</strong> să returneze un token JWT semnat (HS256) la autentificarea cu succes, cu o perioadă de valabilitate configurabilă prin variabila de mediu <code>JWT_EXPIRATION</code> (implicit 3600 secunde). Token-ul conține ID-ul utilizatorului, username-ul și rolul.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-03</div>
+      <p>Toate endpoint-urile API (cu excepția <code>/auth/register</code> și <code>/auth/login</code>) <strong>trebuie</strong> să solicite un header <code>Authorization: Bearer &lt;token&gt;</code> valid. Solicitările fără token sau cu token expirat/invalid primesc HTTP 401. <code>AuthHelper</code> (trait PHP) gestionează extragerea token-ului și din headerul <code>REDIRECT_HTTP_AUTHORIZATION</code> pentru compatibilitate Apache.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-04</div>
+      <p>Un administrator <strong>poate</strong> dezactiva (soft-delete: <code>is_active = false</code>) un cont de utilizator prin <code>DELETE /admin/users/{id}</code>. Contul dezactivat nu mai poate efectua autentificarea. Butoanele de dezactivare pentru conturi <code>admin</code> sunt dezactivate în UI (atribut <code>disabled</code>).</p>
+    </div>
+
+    <h3>3.2 Gestionarea șabloanelor</h3>
+
+    <div class="req">
+      <div class="rid">RF-05</div>
+      <p>Un utilizator autentificat <strong>trebuie</strong> să poată crea un șablon furnizând: <em>nume</em> (obligatoriu, sanitizat cu <code>htmlspecialchars</code> + <code>strip_tags</code>), <em>conținut HTML</em> (obligatoriu, cu conversie automată de encoding Windows-1252 → UTF-8 dacă e necesar) și o <em>descriere</em> opțională. La creare, sistemul extrage automat lista de headere (variabile <code>{{ }}</code>) prin <code>TemplateEngine::extractHeaders()</code> și o salvează în câmpul <code>headers</code>.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-06</div>
+      <p>Conținutul șabloanelor <strong>trebuie</strong> să suporte sintaxa motorului de template intern: variabile <code>{{ variabilă }}</code>, bucle <code>{% for item in list %}...{% endfor %}</code>, condiții <code>{% if expr %}...{% endif %}</code> cu ramură <code>{% else %}</code>, comentarii <code>{# ... #}</code>, filtre (<code>upper</code>, <code>lower</code>, <code>ucfirst</code>, <code>trim</code>, <code>nl2br</code>, <code>escape</code>/<code>e</code>, <code>raw</code>, <code>nr2text</code>) și funcții built-in (<code>date()</code>, <code>time()</code>, <code>upper()</code>, <code>lower()</code>, <code>rand()</code>, <code>fake()</code>, <code>nr2text()</code>, <code>ucfirst()</code>, <code>trim()</code>, <code>len()</code>).</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-07</div>
+      <p>Un utilizator <strong>poate</strong> modifica numele și/sau conținutul unui șablon propriu (PATCH). Administratorul <strong>poate</strong> modifica orice șablon. Alte combinații returnează HTTP 403. Verificarea se face prin compararea <code>user_id</code> din token cu <code>user_id</code> din baza de date.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-08</div>
+      <p>Un utilizator <strong>poate</strong> șterge un șablon propriu (DELETE). Administratorul <strong>poate</strong> șterge orice șablon. Ștergerea unui șablon inexistent returnează HTTP 404.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-09</div>
+      <p>Orice utilizator autentificat <strong>poate</strong> vizualiza lista completă a șabloanelor (GET fără ID), inclusiv cele ale altor utilizatori. Vizualizarea conținutului complet al unui șablon aparținând altui utilizator este permisă prin modal de previzualizare, dar operațiunile de modificare/ștergere sunt restricționate (HTTP 403).</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-10</div>
+      <p>Sistemul <strong>trebuie</strong> să ofere butoane de export în UI (<code>GET /templates/export?format=json</code> și <code>GET /templates/export?format=csv</code>) care returnează datele șabloanelor accesibile utilizatorului curent sub formă de fișier descărcabil. Administratorul primește toate șabloanele; utilizatorul obișnuit doar pe ale sale.</p>
+    </div>
+
+    <h3>3.3 Generare documente PDF</h3>
+
+    <div class="req">
+      <div class="rid">RF-11</div>
+      <p>Sistemul <strong>trebuie</strong> să genereze un PDF descărcabil dintr-un șablon identificat prin nume și un obiect JSON de variabile, la apelul <code>POST /documents/generate-pdf</code>. Numele fișierului PDF este validat prin regex (<code>/^[a-zA-Z0-9_\-\.]+\.pdf$/i</code>); dacă nu e valid, se generează automat un nume cu timestamp.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-12</div>
+      <p>Sistemul <strong>trebuie</strong> să accepte un fișier CSV <strong>sau JSON</strong> (<code>POST /data/upload-csv</code>) și să genereze câte un PDF pentru fiecare rând/obiect din fișier, populând șablonul ales cu valorile corespunzătoare. Toate PDF-urile sunt arhivate într-un fișier ZIP returnat ca răspuns (<code>documente.zip</code>).</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-13</div>
+      <p>Sistemul <strong>trebuie</strong> să detecteze automat tipul fișierului uploadat analizând primul caracter: dacă este <code>{</code> sau <code>[</code>, fișierul este tratat ca JSON și procesat prin <code>JsonParser</code>; altfel este tratat ca CSV și procesat prin <code>CsvParser</code>. Ambele parsere suportă notația <code>prefix.cheie</code> pentru gruparea câmpurilor în array-uri.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-14</div>
+      <p><code>JsonParser</code> <strong>trebuie</strong> să accepte fișiere JSON valide cu structuri de tip array de obiecte (<code>[{...}, {...}]</code>), să elimine BOM-ul UTF-8 la început, să normalizeze encoding-ul valorilor (Windows-1252 → UTF-8 dacă e necesar), și să suporte atât obiecte cu câmpuri plate, cât și obiecte cu câmpuri nested (array-uri native JSON care nu necesită conversie prin notația punct).</p>
+    </div>
+
+    <h3>3.4 Date mock</h3>
+
+    <div class="req">
+      <div class="rid">RF-15</div>
+      <p>Endpoint-ul <code>GET /data/generate-mock?count=N</code> (1 ≤ N ≤ 500) <strong>trebuie</strong> să returneze un array JSON cu N obiecte de persoane fictive generate intern de <code>MockarooService</code>, conținând câmpurile: <code>id</code>, <code>last_name</code>, <code>first_name</code>, <code>cnp</code>, <code>email</code>, <code>adress</code>, <code>profession</code>, <code>salary</code>, <code>phone</code>, <code>iban</code>, <code>price</code>, <code>company</code>, <code>word</code>, <code>sentence</code>. CNP-ul este generat cu cifra de control validă. IBAN-ul folosește prefix <code>RO</code> și coduri bancare românești reale.</p>
+    </div>
+
+    <h3>3.5 Panou de administrare</h3>
+
+    <div class="req">
+      <div class="rid">RF-16</div>
+      <p>Endpoint-ul <code>GET /admin/users</code> <strong>trebuie</strong> să returneze lista utilizatorilor activi cu rol <code>user</code>, accesibilă exclusiv utilizatorilor cu rol <code>admin</code>. Verificarea rolului se face printr-un query suplimentar la baza de date (nu doar din token), pentru securitate maximă.</p>
+    </div>
+
+    <div class="req">
+      <div class="rid">RF-17</div>
+      <p>Endpoint-ul <code>DELETE /admin/users/{id}</code> <strong>trebuie</strong> să dezactiveze utilizatorul specificat (soft-delete: <code>is_active = false</code>). ID-ul este extras din URI prin <code>end(explode('/', $uri))</code>. Un ID invalid (≤ 0) sau un utilizator inexistent returnează HTTP 400/404.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ S4 — Cerințe nefuncționale ═══════════════ -->
+  <section id="s4">
+    <h2 class="section-title">Cerințe nefuncționale</h2>
+
+    <h3>4.1 Performanță</h3>
+    <div class="req req-nf">
+      <div class="rid">RNF-01</div>
+      <p>Generarea unui PDF individual <strong>trebuie</strong> să se finalizeze în sub 5 secunde pe un server cu hardware de nivel mediu, pentru șabloane de până la 50 KB conținut HTML.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-02</div>
+      <p>Procesarea unui CSV/JSON cu 100 de rânduri și generarea ZIP-ului corespunzător <strong>trebuie</strong> să se finalizeze în sub 30 de secunde. Fișierele temporare sunt șterse imediat după trimiterea arhivei.</p>
+    </div>
+
+    <h3>4.2 Securitate</h3>
+    <div class="req req-nf">
+      <div class="rid">RNF-03</div>
+      <p>Toate parolele <strong>trebuie</strong> stocate exclusiv ca hash-uri bcrypt (<code>PASSWORD_BCRYPT</code>). Nu se stochează parole în clar nici în baza de date, nici în log-uri.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-04</div>
+      <p>Inputul utilizatorului folosit în query-uri SQL <strong>trebuie</strong> procesat exclusiv prin prepared statements PDO cu parametri bindați. Nu se concatenează direct input-ul utilizatorului în SQL.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-05</div>
+      <p>Câmpurile de text introduse de utilizator (ex: <code>name</code> al unui șablon, <code>username</code>) <strong>trebuie</strong> sanitizate cu <code>htmlspecialchars</code> + <code>strip_tags</code> înainte de stocare, pentru a preveni XSS persistent.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-06</div>
+      <p>Valoarea <code>JWT_SECRET</code> <strong>nu trebuie</strong> să fie stocată în codul sursă. Ea este citită exclusiv din fișierul <code>.env</code>, care este exclus din versionare.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-07</div>
+      <p>Fișierele temporare create în procesul de generare PDF (<code>sys_get_temp_dir()</code>) <strong>trebuie</strong> șterse imediat după ce arhiva ZIP a fost transmisă clientului, folosind <code>unlink()</code>.</p>
+    </div>
+
+    <h3>4.3 Compatibilitate și standarde</h3>
+    <div class="req req-nf">
+      <div class="rid">RNF-08</div>
+      <p>Interfața frontend <strong>trebuie</strong> să fie responsive (Mobile First), funcțională pe ecrane cu lățimea minimă de 320px, cu patru praguri de breakpoint: 320px, 640px, 768px, 1024px. Nu se utilizează niciun framework CSS extern.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-09</div>
+      <p>API-ul REST <strong>trebuie</strong> să returneze răspunsuri în format JSON cu codificare UTF-8 și header-ul <code>Content-Type: application/json; charset=UTF-8</code>. Baza de date este configurată cu <code>client_encoding = UTF8</code>.</p>
+    </div>
+    <div class="req req-nf">
+      <div class="rid">RNF-10</div>
+      <p>Șabloanele și fișierele CSV/JSON <strong>trebuie</strong> acceptate atât în codificare UTF-8, cât și Windows-1252, cu conversie automată la UTF-8 la procesare (atât în <code>CsvParser</code>, cât și în <code>JsonParser</code> și <code>Template::create()</code>).</p>
+    </div>
+
+    <h3>4.4 Mentenabilitate</h3>
+    <div class="req req-nf">
+      <div class="rid">RNF-11</div>
+      <p>Codul PHP <strong>trebuie</strong> să respecte organizarea pe namespace-uri (<code>Dog\Controllers</code>, <code>Dog\Models</code>, <code>Dog\Services</code>, <code>Dog\Traits</code>) și să utilizeze autoloading PSR-4 prin Composer.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ S5 — Cazuri de utilizare ═══════════════ -->
+  <section id="s5">
+    <h2 class="section-title">Cazuri de utilizare</h2>
+
+    <div class="uc">
+      <div class="uc-title">UC-01: Autentificare utilizator</div>
+      <dl>
+        <dt>Actor</dt><dd>Vizitator</dd>
+        <dt>Precondiție</dt><dd>Utilizatorul are un cont activ în sistem (<code>is_active = true</code>).</dd>
+        <dt>Flux principal</dt><dd>1. Completează email și parolă în formularul de login. 2. Trimite formularul. 3. API-ul verifică credențialele cu <code>password_verify()</code> și returnează JWT + rol. 4. Frontend stochează token-ul și rolul în <code>localStorage</code>. 5. Se afișează dashboard-ul cu numele utilizatorului decodat din JWT.</dd>
+        <dt>Flux alternativ</dt><dd>3a. Credențiale incorecte sau cont dezactivat → HTTP 401 → mesaj de eroare în UI.</dd>
+        <dt>Postcondiție</dt><dd>Utilizatorul este autentificat și poate accesa funcționalitățile aplicației.</dd>
+      </dl>
+    </div>
+
+    <div class="uc">
+      <div class="uc-title">UC-02: Creare șablon</div>
+      <dl>
+        <dt>Actor</dt><dd>Utilizator autentificat</dd>
+        <dt>Precondiție</dt><dd>Utilizatorul este autentificat (JWT valid).</dd>
+        <dt>Flux principal</dt><dd>1. Completează câmpul "Nume machetă". 2. Scrie conținut HTML direct în textarea <strong>sau</strong> alege un fișier <code>.html</code>/<code>.twig</code>/<code>.txt</code> (citit prin <code>FileReader</code>). 3. Adaugă descriere. 4. Apasă "Creează machetă nouă". 5. API-ul salvează șablonul, extrage variabilele prin <code>TemplateEngine::extractHeaders()</code> și le stochează în câmpul <code>headers</code>. 6. Lista de machete din formularul CSV/JSON se reîncarcă automat.</dd>
+        <dt>Flux alternativ</dt><dd>4a. Lipsesc câmpuri obligatorii → HTTP 400 → mesaj de eroare în <code>#apiResponse</code>.</dd>
+        <dt>Postcondiție</dt><dd>Șablonul este salvat în baza de date cu lista de headere detectate.</dd>
+      </dl>
+    </div>
+
+    <div class="uc">
+      <div class="uc-title">UC-03: Generare PDF în masă din CSV sau JSON</div>
+      <dl>
+        <dt>Actor</dt><dd>Utilizator autentificat</dd>
+        <dt>Precondiție</dt><dd>Cel puțin un șablon există în sistem. Fișierul CSV/JSON conține câmpurile cerute de șablon.</dd>
+        <dt>Flux principal</dt><dd>1. Selectează un șablon din lista derulantă (se afișează automat câmpurile necesare). 2. Lipește conținut CSV/JSON în textarea <strong>sau</strong> alege un fișier <code>.csv</code>/<code>.json</code>. 3. Apasă "Procesează și generează PDF-uri". 4. Frontend creează un obiect <code>File</code> dacă textul e introdus manual. 5. API-ul detectează tipul fișierului, parsează cu <code>JsonParser</code> sau <code>CsvParser</code>, generează câte un PDF per rând și creează o arhivă ZIP. 6. Browser-ul descarcă automat <code>documente.zip</code>.</dd>
+        <dt>Flux alternativ</dt><dd>5a. Fișier invalid sau gol → HTTP 400. 5b. Șablon inexistent → excepție din <code>TemplateEngine</code>.</dd>
+        <dt>Postcondiție</dt><dd>Utilizatorul dispune de un ZIP cu toate documentele PDF generate.</dd>
+      </dl>
+    </div>
+
+    <div class="uc">
+      <div class="uc-title">UC-04: Administrare utilizatori</div>
+      <dl>
+        <dt>Actor</dt><dd>Administrator</dd>
+        <dt>Precondiție</dt><dd>Utilizatorul autentificat are rolul <code>admin</code> (verificat atât din token cât și din baza de date).</dd>
+        <dt>Flux principal</dt><dd>1. Accesează "Panou admin" din dropdown-ul de cont. 2. Sistemul încarcă lista utilizatorilor activi cu rol <code>user</code>. 3. Adminul filtrează după email sau rol (input live). 4. Apasă "Șterge user". 5. API-ul setează <code>is_active = false</code>. 6. Lista se reîncarcă.</dd>
+        <dt>Flux alternativ</dt><dd>4a. Utilizatorul selectat are rolul <code>admin</code> → butonul este dezactivat (<code>disabled</code>).</dd>
+        <dt>Postcondiție</dt><dd>Contul utilizatorului este dezactivat; nu mai poate efectua autentificarea.</dd>
+      </dl>
+    </div>
+
+    <div class="uc">
+      <div class="uc-title">UC-05: Editare șablon propriu</div>
+      <dl>
+        <dt>Actor</dt><dd>Utilizator autentificat</dd>
+        <dt>Precondiție</dt><dd>Utilizatorul are cel puțin un șablon creat.</dd>
+        <dt>Flux principal</dt><dd>1. Navighează la "Șabloane". 2. Apasă "Editează" pe un șablon propriu. 3. Se afișează view-ul <code>#view-edit-template</code> cu numele și conținutul pre-populate. 4. Modifică valorile. 5. Apasă "Salvează modificările". 6. API-ul execută PATCH cu verificarea <code>user_id</code>. 7. Se revine automat la lista de șabloane.</dd>
+        <dt>Postcondiție</dt><dd>Șablonul este actualizat în baza de date.</dd>
+      </dl>
+    </div>
+
+    <div class="uc">
+      <div class="uc-title">UC-06: Export șabloane</div>
+      <dl>
+        <dt>Actor</dt><dd>Utilizator autentificat</dd>
+        <dt>Precondiție</dt><dd>Utilizatorul este autentificat.</dd>
+        <dt>Flux principal</dt><dd>1. Navighează la "Șabloane". 2. Apasă "Export CSV" sau "Export JSON" din bara de acțiuni. 3. Browser-ul declanșează descărcarea unui fișier cu numele bazat pe dată și oră (<code>templates_YYYYMMDD_HHMMSS.csv/json</code>).</dd>
+        <dt>Postcondiție</dt><dd>Utilizatorul dispune de un fișier cu datele șabloanelor sale (sau ale tuturor, dacă e admin).</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══════════════ S6 — Modelul datelor ═══════════════ -->
+  <section id="s6">
+    <h2 class="section-title">Modelul datelor</h2>
+
+    <h3>6.1 Tabela <code>users</code></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Coloană</th><th>Tip</th><th>Constrângeri</th><th>Descriere</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>SERIAL</td><td>PK, NOT NULL</td><td>Identificator unic auto-incrementat</td></tr>
+          <tr><td><code>username</code></td><td>VARCHAR(50)</td><td>UNIQUE, NOT NULL</td><td>Nume de utilizator (sanitizat)</td></tr>
+          <tr><td><code>email</code></td><td>VARCHAR(150)</td><td>UNIQUE, NOT NULL</td><td>Adresă de email (validată cu FILTER_VALIDATE_EMAIL)</td></tr>
+          <tr><td><code>password_hash</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Hash bcrypt al parolei</td></tr>
+          <tr><td><code>role</code></td><td>VARCHAR(20)</td><td>DEFAULT 'user'</td><td>Rol: <code>user</code> sau <code>admin</code></td></tr>
+          <tr><td><code>is_active</code></td><td>BOOLEAN</td><td>DEFAULT true</td><td>Cont activ / dezactivat (soft-delete)</td></tr>
+          <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Data înregistrării</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.2 Tabela <code>templates</code></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Coloană</th><th>Tip</th><th>Constrângeri</th><th>Descriere</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>SERIAL</td><td>PK, NOT NULL</td><td>Identificator unic auto-incrementat</td></tr>
+          <tr><td><code>name</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Numele șablonului (ex: <code>adeverinta.html</code>)</td></tr>
+          <tr><td><code>content</code></td><td>TEXT</td><td>NOT NULL</td><td>Conținutul HTML al șablonului cu variabile dinamice</td></tr>
+          <tr><td><code>description</code></td><td>TEXT</td><td>NULL</td><td>Descriere opțională introdusă de utilizator</td></tr>
+          <tr><td><code>headers</code></td><td>TEXT</td><td>NULL</td><td>Variabilele detectate, separate prin virgulă (ex: <code>nume, prenume, email</code>)</td></tr>
+          <tr><td><code>user_id</code></td><td>INTEGER</td><td>FK → users.id</td><td>Proprietarul șablonului</td></tr>
+          <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>DEFAULT NOW()</td><td>Data creării</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.3 Relații</h3>
+    <pre>users (1) ──── (N) templates
+  [id]           [user_id FK]</pre>
+    <p>Un utilizator poate deține zero sau mai multe șabloane. Ștergerea unui utilizator nu elimină automat șabloanele acestuia (soft-delete pe user, fără CASCADE).</p>
+
+    <h3>6.4 Provenința datelor</h3>
+    <p>Datele utilizatorilor sunt introduse manual prin formularele de înregistrare. Conținutul șabloanelor este creat de utilizatori prin textarea sau prin upload de fișier. Datele de test sunt generate de <code>MockarooService</code> — un serviciu intern care produce date fictive realiste în context românesc (nume din liste predefinite, CNP cu cifră de control calculată matematic, IBAN cu prefixuri bancare românești reale, adrese din orașe românești) fără a apela niciun serviciu extern.</p>
+  </section>
+
+  <!-- ═══════════════ S7 — Arhitectura ═══════════════ -->
+  <section id="s7">
+    <h2 class="section-title">Arhitectura sistemului</h2>
+
+    <h3>7.1 Nivel 1 — Context</h3>
+    <p>La cel mai înalt nivel de abstractizare, sistemul DoG interacționează cu doi actori umani (Utilizator și Administrator) și trei sisteme externe: PostgreSQL ca bază de date relațională, Dompdf ca motor de randare PDF și FirebaseJWT ca librărie de gestionare a token-urilor. Diagrama detaliată se găsește în Secțiunea 8.1.</p>
+
+    <h3>7.2 Nivel 2 — Containere</h3>
+    <p>Sistemul se descompune în patru containere principale: Frontend-ul SPA (HTML/CSS/JS), API-ul PHP care constituie nucleul logicii de business, PostgreSQL pentru persistența datelor și Disk Storage pentru fișierele temporare generate în procesul de creare ZIP. Librăriile Composer (Dompdf, FirebaseJWT) sunt dependențe ale containerului API. Diagrama detaliată se găsește în Secțiunea 8.2.</p>
+    <pre style="font-size:.78rem;">
+┌────────────────────────────┬─────────────────────────────────────────┐
+│  Frontend (SPA)            │  API Backend (PHP)                      │
+│  ──────────────────        │  ──────────────────────────────         │
+│  landing.html              │  index.php (Router manual)              │
+│  index.html                │    ├── AuthController                   │
+│  css/style.css             │    ├── DocController                    │
+│  css/landing.css           │    ├── AdminController                  │
+│  js/app.js                 │    └── DataController                   │
+│                            │                                         │
+│  Comunicare prin           │  Models: User, Template                 │
+│  fetch() + JWT header      │  Services: TemplateEngine               │
+│                            │            PdfBuilder (Dompdf)          │
+│                            │            CsvParser                    │
+│                            │            JsonParser                   │
+│                            │            MockarooService               │
+│                            │  Traits:   AuthHelper                   │
+│                            │  Config:   db.php, .env                 │
+└────────────────────────────┴─────────────────────────────────────────┘</pre>
+
+    <h3>7.3 Nivel 3 — Componente cheie</h3>
+
+    <h3>7.3.1 Router (<code>index.php</code>)</h3>
+    <p>Extrage resursa și sub-resursa din URI (format: <code>/dog_project/api/{resource}/{sub-resource}</code>) și dispatchează cererea către controller-ul corespunzător cu <code>switch/case</code>. Nu utilizează un framework de routing. Încarcă variabilele de mediu din <code>.env</code> la fiecare request.</p>
+
+    <h3>7.3.2 TemplateEngine</h3>
+    <p>Motor de template proprietar cu sintaxă Twig-like. Procesează în ordine: stripComments → processLoops → processConditionals → processExpressions. Suportă: rezolvare căi cu notație punct (<code>user.name</code>), bucle <code>for</code> cu <code>loop_index</code> automat, condiții cu 6 operatori de comparație (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>), ramură <code>else</code>, filtre și funcții built-in. Metoda <code>extractHeaders()</code> extrage variabilele fără a randa efectiv template-ul.</p>
+
+    <h3>7.3.3 PdfBuilder</h3>
+    <p>Orchestrează generarea PDF: randează HTML-ul prin <code>TemplateEngine::renderByName()</code>, configurează Dompdf (format A4 portrait, HTML5 parser, remote enabled) și oferă trei metode: <code>downloadPdf()</code> pentru stream direct, <code>savePdf()</code> pentru stocare pe disc, <code>savePdfToPath()</code> pentru calea temporară în procesarea ZIP.</p>
+
+    <h3>7.3.4 CsvParser</h3>
+    <p>Parsează fișiere CSV cu <code>fgetcsv()</code>, cu detecție automată de encoding (UTF-8/Windows-1252 via <code>mb_check_encoding()</code>). Metoda <code>parseGrouped()</code> detectează coloane cu notație <code>prefix.cheie</code> și le grupează ca array-uri — necesar pentru randarea buclelor <code>{% for %}</code> în șabloane.</p>
+
+    <h3>7.3.5 JsonParser</h3>
+    <p>Parsează fișiere JSON cu <code>json_decode()</code>. Elimină BOM-ul UTF-8 de la început. Normalizează encoding-ul valorilor scalare. Suportă nativ obiecte cu câmpuri nested (array-uri JSON) — acestea sunt transmise direct ca structuri PHP fără conversie suplimentară, permițând buclele din șabloane. Metoda <code>parseGrouped()</code> funcționează identic cu cea din <code>CsvParser</code> pentru JSON-uri cu câmpuri plate și notație punct.</p>
+
+    <h3>7.3.6 MockarooService</h3>
+    <p>Generează date fictive realiste pentru context românesc fără apeluri externe: nume din liste predefinite, CNP cu cifra de control calculată prin algoritmul oficial, IBAN cu coduri bancare reale (RNCB, BTRL, INGB etc.), adrese din 10 orașe românești, profesii, companii, salarii și texte.</p>
+
+    <h3>7.4 Fluxul de date — Generare ZIP (CSV sau JSON)</h3>
+    <pre style="font-size:.78rem;">
+Client
+  │  POST /data/upload-csv (multipart: csv_file + template_name)
+  ▼
+DataController::uploadCsv()
+  │  Citește primul caracter din fișier
+  │  '{' sau '[' → JsonParser::parseGrouped($file)
+  │  altceva     → CsvParser::parseGrouped($file)
+  │    → array of row arrays
+  ▼
+foreach row:
+  PdfBuilder::savePdfToPath(templateName, row, $tmpPath)
+    │  TemplateEngine::renderByName(name, row)
+    │    → HTML string
+    │  Dompdf::loadHtml() → render() → output()
+    └──▶ file_put_contents($tmpPath, $pdfContent)
+  ZipArchive::addFile($tmpPath, "document_N.pdf")
+
+ZipArchive::close()
+→ readfile($zipPath) → HTTP response (application/zip)
+→ unlink($zipPath), unlink(each $tmpFile)</pre>
+  </section>
+
+  <!-- ═══════════════ S8 — Diagrame ═══════════════ -->
+  <section id="s8">
+    <h2 class="section-title">Diagrame</h2>
+    <p>Diagramele de mai jos urmează modelul C4 și ilustrează arhitectura sistemului DoG la patru niveluri de detaliu, de la contextul general până la fluxul intern al controller-ului principal.</p>
+
+    <h3>8.1 Nivel 1 — Context</h3>
+    <p>Diagrama de context prezintă sistemul DoG ca un întreg, actorii cu care interacționează (Utilizator, Administrator) și dependențele externe principale: baza de date PostgreSQL, motorul de generare PDF DomPdf și librăria de autentificare FirebaseJWT.</p>
+    <figure class="diagram-img">
+      <img src="img/Nivel1PNG.drawio.png">
+     -<figcaption>Figura 8.1 — Nivel 1 (Context): sistemul DoG în relație cu actorii și dependențele externe principale.</figcaption>
+    </figure>
+
+    <h3>8.2 Nivel 2 — Containere</h3>
+    <p>La nivelul containerelor, sistemul se descompune în componente tehnologice distincte: Frontend-ul SPA, API-ul PHP, baza de date PostgreSQL, Disk Storage-ul pentru fișiere temporare și librăriile Composer. Săgețile indică direcțiile de comunicare și protocoalele utilizate.</p>
+    <figure class="diagram-img">
+      <img src="img/Nivel2PNG.drawio.png">
+      <figcaption>Figura 8.2 — Nivel 2 (Containere): descompunerea sistemului în containerele sale principale — Frontend SPA, PHP API, PostgreSQL, Disk Storage și librăriile Composer.</figcaption>
+    </figure>
+
+    <h3>8.3 Nivel 3 — Componente</h3>
+    <p>Diagrama de componente detaliază arhitectura internă a API-ului PHP: Router-ul central (<code>index.php</code>), cei patru controller-i (<code>AuthController</code>, <code>DocController</code>, <code>DataController</code>, <code>AdminController</code>), modelele (<code>Template</code>, <code>Users</code>), serviciile (<code>TemplateEngine</code>, <code>PdfBuilder</code>, <code>CsvParser</code>, <code>JsonParser</code>, <code>MockarooService</code>) și trait-ul <code>AuthHelper</code>. Liniile colorate indică tipul de dependență dintre componente.</p>
+    <figure class="diagram-img">
+      <img src="img/Nivel3PNG.drawio.png">
+      <figcaption>Figura 8.3 — Nivel 3 (Componente): arhitectura internă a API-ului PHP — Router, Controller-e, Modele, Servicii și dependențele dintre ele.</figcaption>
+    </figure>
+
+    <h3>8.4 Nivel 4 — Cod (DocController)</h3>
+    <p>La cel mai fin nivel de granularitate, diagrama ilustrează fluxul de execuție intern al <code>DocController</code>: de la primirea cererii (<code>handleRequest()</code>), validarea JWT prin <code>authenticateUser()</code> (cu răspuns 401 în caz de eșec), rutarea internă spre handler-ele specializate (<code>handleGet</code>, <code>handlePost</code>, <code>handlePatch</code>, <code>handleGeneratePdf</code>, <code>handleExport</code>), până la interacțiunile finale cu <code>PdfBuilder</code>, modelul <code>Template</code>, <code>TemplateEngine</code> și PostgreSQL.</p>
+    <figure class="diagram-img">
+      <img src="img/Nivel4PNG.drawio.png">
+      <figcaption>Figura 8.4 — Nivel 4 (Cod): fluxul de execuție intern al <code>DocController</code> — de la autentificare JWT la randarea template-ului și generarea PDF prin Dompdf.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ═══════════════ S9 — Interfața utilizator ═══════════════ -->
+  <section id="s9">
+    <h2 class="section-title">Interfața utilizator</h2>
+
+    <h3>9.1 Principii de design</h3>
+    <p>Interfața urmează principiul <strong>Mobile First</strong>, cu patru praguri de breakpoint: 320px (bază mobilă), 640px (<code>40em</code>), 768px (<code>48em</code> — tranziție la layout desktop) și 1024px (<code>64em</code>). Paleta cromatică este construită în jurul albastrului primar <code>#0056b3</code> (hover: <code>#004494</code>) pentru identitate vizuală profesională și contrast WCAG AA. Tipografia folosește <code>system-ui</code> ca font principal, fără dependențe externe.</p>
+
+    <h3>9.2 Structura SPA (index.html)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>View</th><th>ID secțiune</th><th>Condiție de afișare</th><th>Conținut principal</th></tr></thead>
+        <tbody>
+          <tr><td>Autentificare</td><td><code>#view-auth</code></td><td>Utilizator neautentificat</td><td>Formular login + register (CSS-only toggle cu checkbox)</td></tr>
+          <tr><td>Dashboard</td><td><code>#view-dashboard</code></td><td>Autentificat, tab Acasă</td><td>Creare șablon + Import CSV/JSON cu afișare câmpuri necesare</td></tr>
+          <tr><td>Șabloane</td><td><code>#view-templates</code></td><td>Tab Șabloane</td><td>Liste șabloane proprii / altele + butoane Export CSV/JSON</td></tr>
+          <tr><td>Editare</td><td><code>#view-edit-template</code></td><td>Click Editează</td><td>Formular PATCH șablon</td></tr>
+          <tr><td>Admin</td><td><code>#view-admin</code></td><td>Rol admin</td><td>Liste utilizatori + șabloane cu filtrare live</td></tr>
+          <tr><td>Despre</td><td><code>#view-about</code></td><td>Tab Despre</td><td>Informații aplicație (overflow hidden în body)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.3 Navigare</h3>
+    <p>Pe dispozitive mobile (&lt;768px), navigarea principală este un <em>side-drawer</em> acționat de un buton hamburger, implementat CSS-only prin checkbox hidden + label (fără JavaScript). Pe desktop (&gt;768px), același meniu se afișează inline în header cu <code>position: static</code>. Meniul de cont (dreapta) folosește același mecanism pentru dropdown-ul cu opțiunile "Panou admin" (vizibil doar pentru admin) și "Deconectare".</p>
+
+    <h3>9.4 Motivația designului</h3>
+    <p>S-a ales o interfață minimalistă cu fundal deschis (<code>#f4f4f9</code>) și carduri albe pentru a maximiza lizibilitatea conținutului textual (textarea cu cod HTML de șablon). Culoarea de accent <code>#0056b3</code> transmite profesionalism și seriozitate, corespunzând domeniului (documente oficiale). Navigarea CSS-only reduce dependența de JavaScript și îmbunătățește comportamentul pe dispozitive cu JavaScript dezactivat. Textarea pentru CSV/JSON folosește font monospaced (<code>Courier New</code>) pentru lizibilitate sporită a datelor structurate.</p>
+
+    <h3>9.5 Landing page</h3>
+    <p>Pagina de prezentare (<code>landing.html</code>) este separată de aplicație și are propriul fișier CSS (<code>landing.css</code>). Conține: navbar sticky, secțiunea hero cu mockup de terminal (vizibil de la 768px), grid de funcționalități (3 coloane de la 768px), secțiunea "Cum funcționează" cu 4 pași și un CTA final. Urmează aceleași 4 breakpoint-uri.</p>
+  </section>
+
+  <!-- ═══════════════ S10 — Dependențe ═══════════════ -->
+  <section id="s10">
+    <h2 class="section-title">Dependențe externe</h2>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dependență</th><th>Versiune</th><th>Scop</th><th>Tip</th></tr></thead>
+        <tbody>
+          <tr><td>dompdf/dompdf</td><td>^2.0</td><td>Generare PDF din HTML/CSS</td><td>Composer (server)</td></tr>
+          <tr><td>firebase/php-jwt</td><td>^6.0</td><td>Generare și validare token JWT HS256</td><td>Composer (server)</td></tr>
+          <tr><td>ext-pdo + ext-pdo_pgsql</td><td>built-in</td><td>Conexiune și interogare PostgreSQL</td><td>PHP extension</td></tr>
+          <tr><td>ext-intl</td><td>built-in</td><td>NumberFormatter pentru funcția <code>nr2text()</code></td><td>PHP extension</td></tr>
+          <tr><td>ext-zip</td><td>built-in</td><td>Creare arhive ZIP cu multiple PDF-uri</td><td>PHP extension</td></tr>
+          <tr><td>ext-mbstring</td><td>built-in</td><td>Procesare string-uri multibyte, detecție/conversie encoding</td><td>PHP extension</td></tr>
+          <tr><td>ext-json</td><td>built-in</td><td>Parsare și serializare JSON (<code>JsonParser</code>, răspunsuri API)</td><td>PHP extension</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Nu există apeluri la API-uri externe la runtime. <code>MockarooService</code> generează date intern, independent de serviciul web Mockaroo (al cărui concept a inspirat funcționalitatea). <code>JsonParser</code> folosește exclusiv funcții PHP built-in.</p>
+  </section>
+
+  <!-- ═══════════════ S11 — Constrângeri ═══════════════ -->
+  <section id="s11">
+    <h2 class="section-title">Constrângeri și presupuneri</h2>
+
+    <h3>11.1 Constrângeri tehnice</h3>
+    <ul class="plain">
+      <li>Serverul web <strong>trebuie</strong> să permită execuția PHP cu <code>allow_url_fopen = On</code> (necesar pentru Dompdf cu resurse remote).</li>
+      <li>Directorul de lucru temporar (<code>sys_get_temp_dir()</code>) <strong>trebuie</strong> să fie inscriptibil de procesul Apache/PHP.</li>
+      <li>Limita de upload PHP (<code>upload_max_filesize</code>, <code>post_max_size</code>) <strong>trebuie</strong> să fie ≥ 10 MB pentru fișiere CSV/JSON voluminoase.</li>
+      <li>Limita de timp de execuție PHP (<code>max_execution_time</code>) <strong>trebuie</strong> să fie ≥ 120 secunde pentru procesarea fișierelor cu multe rânduri.</li>
+    </ul>
+
+    <h3>11.2 Constrângeri de securitate</h3>
+    <ul class="plain">
+      <li>Fișierul <code>.env</code> <strong>nu trebuie</strong> inclus în repository-ul de versionare (adăugat în <code>.gitignore</code>).</li>
+      <li>Directorul <code>vendor/</code> (Composer) <strong>nu trebuie</strong> expus public prin serverul web.</li>
+      <li>CORS-ul este configurat să accepte cereri exclusiv de la originea frontend-ului; în producție, wildcard-ul <code>*</code> trebuie înlocuit cu domeniul specific.</li>
+    </ul>
+
+    <h3>11.3 Presupuneri</h3>
+    <ul class="plain">
+      <li>Utilizatorii cunosc sintaxa HTML de bază pentru crearea șabloanelor.</li>
+      <li>Fișierele CSV respectă structura cu header pe prima linie.</li>
+      <li>Fișierele JSON respectă structura de array de obiecte (<code>[{...}]</code>) sau obiect cu array-uri.</li>
+      <li>Browserul clientului suportă <code>Blob</code> și <code>URL.createObjectURL()</code> pentru descărcarea automată a arhivelor ZIP.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════ S12 — Glosar ═══════════════ -->
+  <section id="s12">
+    <h2 class="section-title">Glosar</h2>
+    <dl class="glossary">
+      <dt>API REST</dt><dd>Interfață de programare a aplicațiilor bazată pe principiile arhitecturale REST (Representational State Transfer), care utilizează metode HTTP standard (GET, POST, PATCH, DELETE) și returnează date în format JSON.</dd>
+      <dt>Bcrypt</dt><dd>Funcție criptografică de hashing a parolelor, cu factor de cost configurabil, rezistentă la atacuri de tip brute-force și rainbow table.</dd>
+      <dt>BOM (Byte Order Mark)</dt><dd>Secvență de octeți (EF BB BF pentru UTF-8) plasată la începutul unui fișier text pentru a indica codificarea caracterelor. <code>JsonParser</code> o elimină automat.</dd>
+      <dt>C4 Model</dt><dd>Model de documentare a arhitecturii software cu patru niveluri: Context, Containere, Componente și Cod.</dd>
+      <dt>CNP</dt><dd>Cod Numeric Personal — identificator unic al persoanelor fizice din România, cu 13 cifre, ultima fiind cifra de control calculată printr-un algoritm matematic standardizat.</dd>
+      <dt>CSV (Comma-Separated Values)</dt><dd>Format text pentru date tabulare, unde valorile sunt separate prin virgulă și fiecare linie reprezintă un rând.</dd>
+      <dt>Dompdf</dt><dd>Librărie PHP open-source pentru conversia documentelor HTML/CSS în format PDF, utilizată de <code>PdfBuilder</code>.</dd>
+      <dt>DoG</dt><dd>Document Web Generator — denumirea prescurtată a aplicației descrise în acest document.</dd>
+      <dt>JWT (JSON Web Token)</dt><dd>Standard deschis (RFC 7519) pentru transmiterea sigură a informațiilor între părți ca obiect JSON semnat digital. Utilizat pentru autentificarea fără sesiuni pe server.</dd>
+      <dt>MVC</dt><dd>Model-View-Controller — tipar arhitectural care separă logica de business (Model), prezentarea (View) și coordonarea (Controller).</dd>
+      <dt>PDO (PHP Data Objects)</dt><dd>Extensie PHP care oferă un strat de abstractizare pentru accesul la baze de date, cu suport pentru prepared statements.</dd>
+      <dt>PSR-4</dt><dd>Standard de autoloading al claselor PHP prin Composer, bazat pe namespace-uri și structura de directoare.</dd>
+      <dt>SPA (Single-Page Application)</dt><dd>Aplicație web care încarcă o singură pagină HTML și actualizează dinamic conținutul fără reîncărcarea întregii pagini.</dd>
+      <dt>Soft-delete</dt><dd>Tehnică de ștergere logică a unei înregistrări din baza de date prin setarea unui flag (<code>is_active = false</code>), fără eliminarea fizică a datelor.</dd>
+      <dt>Template / Șablon</dt><dd>Document HTML cu variabile dinamice marcate cu sintaxa <code>{{ variabilă }}</code>, care sunt înlocuite cu valori concrete la momentul randării.</dd>
+      <dt>ZIP</dt><dd>Format de arhivare și compresie a fișierelor. Utilizat de sistem pentru gruparea mai multor PDF-uri generate dintr-un singur fișier CSV/JSON.</dd>
+    </dl>
+  </section>
+
+  <footer class="doc-footer">
+    <p>DoG — Document Web Generator &nbsp;|&nbsp; Ciocan Răzvan-Gabriel &amp; Teodor Țibuleac &nbsp;|&nbsp; Grupa A2</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* LANDING PAGE */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #0056b3;
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: none;
+    list-style: none;
+    gap: 1rem;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    transition: background 0.2s;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255,255,255,0.12);
+    color: #fff;
+}
+
+.nav-cta {
+    background-color: #fff;
+    color: #0056b3 !important;
+    font-weight: 700;
+}
+
+.nav-cta:hover { background-color: #dbeafe !important; }
+
+/* HERO SECTION */
+.hero {
+    background-color: #002d6e;
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+}
+
+.hero-text {
+    max-width: 100%;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero h1 em { font-style: normal; color: #93c5fd; }
+.hero p { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 2rem; }
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-primary, .btn-ghost {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.btn-primary { background-color: #fff; color: #0056b3; font-weight: 700; border: none; }
+.btn-primary:hover { background-color: #dbeafe; }
+.btn-ghost { background-color: transparent; color: rgba(255,255,255,0.85); border: 0.09rem solid rgba(255,255,255,0.4); }
+.btn-ghost:hover { background-color: rgba(255,255,255,0.1); }
+
+/* MOCKUP (Ascuns pe telefon, ocupa prea mult loc) */
+.doc-mockup { display: none; }
+
+.mockup-bar { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; }
+.dot-r, .dot-y, .dot-g { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.dot-r { background-color: #ff5f56; }
+.dot-y { background-color: #ffbd2e; }
+.dot-g { background-color: #27c93f; }
+.ml-key { color: #93c5fd; }
+.ml-val { color: #86efac; }
+.ml-tag { color: #fca5a5; }
+.ml-dim { color: rgba(255,255,255,0.3); }
+
+/* FEATURES */
+.features { padding: 4rem 1.5rem; background-color: #fff; text-align: center; }
+.features h2 { font-size: 1.6rem; font-weight: 800; color: #1a1a2e; margin-bottom: 0.5rem; }
+.features .section-sub { color: #5a637a; margin-bottom: 2.5rem; font-size: 0.95rem; }
+
+.features-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.feature-card {
+    background-color: #f4f4f9;
+    border: 0.0625rem solid rgba(255,255,255,0.12);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    width: 100%;
+    text-align: left;
+    transition: border-color 0.2s;
+}
+
+.feature-card:hover { border-color: #3b82f6; }
+.feature-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; color: #1a1a2e; }
+.feature-card p { font-size: 0.88rem; color: #5a637a; }
+
+/* HOW IT WORKS */
+.how { padding: 4rem 1.5rem; background-color: #f4f4f9; text-align: center; }
+.how h2 { font-size: 1.6rem; font-weight: 800; color: #1a1a2e; margin-bottom: 2.5rem; }
+
+.steps-grid { display: flex; flex-direction: column; gap: 2rem; }
+.step { width: 100%; }
+
+.step-num {
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background-color: #0056b3; color: #fff;
+    font-size: 1.2rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; color: #1a1a2e; }
+.step p { font-size: 0.88rem; color: #5a637a; }
+
+/* CTA & FOOTER */
+.cta { background-color: #0056b3; padding: 4rem 1.5rem; text-align: center; }
+.cta h2 { font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem; }
+.cta p { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 2rem; }
+.cta .btn-primary { width: auto; display: inline-block; }
+
+footer { background-color: #1a1a2e; color: rgba(255,255,255,0.6); padding: 1.5rem 2rem; text-align: center; font-size: 0.88rem; }
+
+/* MEDIA QUERIES - CELE 4 PRAGURI ALE PROFULUI */
+
+/* Ecrane mici (640px+) */
+@media only screen and (min-width: 40em) {
+    .hero-actions { flex-direction: row; }
+    .btn-primary, .btn-ghost { width: auto; } /* Butoanele nu mai ocupă tot rândul */
+    
+    .steps-grid { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .step { width: calc(50% - 1rem); }
+}
+
+/* Tablete / Dispozitive medii (768px+) */
+@media only screen and (min-width: 48em) {
+    nav { padding: 0.6rem 2rem; }
+    .nav-links { display: flex; }
+
+    .hero {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+        padding: 4rem 2rem;
+        gap: 4rem;
+    }
+    .hero-text { max-width: 50%; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-actions { justify-content: flex-start; }
+    
+    .doc-mockup { 
+        display: block;
+        background-color: rgba(0,0,0,0.45);
+        border: 0.0625rem solid rgba(255,255,255,0.15);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        width: 40%;
+        font-family: monospace;
+        font-size: 0.82rem;
+        color: rgba(255,255,255,0.85);
+        line-height: 1.7;
+    }
+
+    .features h2 { font-size: 1.8rem; }
+    .features-grid { flex-direction: row; flex-wrap: wrap; }
+    .feature-card { width: calc(33.333% - 1rem); }
+
+    .how h2 { font-size: 1.8rem; }
+    .step { width: calc(25% - 1.5rem); }
+}
+
+/* Laptopuri (1024px+) */
+@media only screen and (min-width: 64em) {
+    .hero { padding: 5rem 4rem; gap: 8rem; }
+    .hero-text { max-width: 45%; }
+    .doc-mockup { width: 35%; }
+}
+
+/* Desktop-uri mari (1280px+) */
+@media only screen and (min-width: 80em) {
+}

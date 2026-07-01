@@ -1,0 +1,540 @@
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #333;
+    --primary-color: #0056b3;
+    --primary-hover: #004494;
+    --font-base: clamp(1rem, 2vw, 1.05rem); 
+    --spacing: 1rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--font-base);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+.d-none { display: none !important; }
+
+/* HEADER & MENIU (Mobile-First) */
+.app-header {
+    background-color: transparent;
+    padding: 0;
+    width: 100%;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    position: relative;
+    width: 100%;
+}
+
+.topline-left, 
+.topline-center, 
+.topline-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.topline-left { justify-content: flex-start; }
+.topline-center { justify-content: center; }
+.topline-right { justify-content: flex-end; }
+
+.topline-title {
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.title-long { display: none; }
+
+/* Butonul hamburger */
+.hamburger-btn {
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #fff;
+    line-height: 1;
+}
+
+/* Ascundem checkbox-urile */
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Meniul lateral pt mobil */
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: -280px; 
+    width: 250px;
+    height: 100vh;
+    background: var(--primary-color);
+    z-index: 200;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.5);
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1rem;
+}
+
+.drawer-title { font-weight: bold; font-size: 1.1rem; color: #fff;}
+.close-drawer { font-size: 1.5rem; cursor: pointer; line-height: 1; color: #fff; }
+
+.side-drawer .tabs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1rem;
+    gap: 0.5rem;
+}
+
+.tab-link {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 0.8rem 1rem;
+    border-radius: 0.35rem;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.tab-link:hover, .tab-link:focus { 
+    background: rgba(255,255,255,0.1); 
+    outline: none;
+}
+
+/* Checkbox pentru meniul hamburger, apare cand este bifat */
+#navToggle:checked ~ .side-drawer {
+    left: 0;
+}
+
+/* Meniul de cont (dreapta) */
+.account-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.acct-label {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.35rem;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    appearance: none;
+    font-size: 0.95rem;
+}
+
+.acct-label:hover,
+.acct-label:focus { 
+    background: rgba(255, 255, 255, 0.1);
+    outline: none; 
+}
+
+.chev { font-size: 0.85rem; color: rgba(255,255,255,0.9); }
+
+
+
+.acct-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 10rem;
+    background: #fff;
+    border-radius: 0.35rem;
+    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+    padding: 0.5rem;
+    display: none;
+    z-index: 60;
+}
+
+.acct-dropdown .btn {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin-top: 0;
+    padding: 0.5rem 0.55rem;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #111;
+}
+
+.acct-dropdown .btn:hover,
+.acct-dropdown .btn:focus {
+    background: #f1f5f9;
+    color: #111;
+    outline: none;
+}
+
+#acctToggle:checked + .acct-label + .acct-dropdown { display: block; }
+
+/* LAYOUT PRINCIPAL & COMPONENTE */
+main {
+    flex: 1;
+    display: block;
+    padding: calc(var(--spacing) * 1.2);
+    max-width: 1100px;
+    width: 94%;
+    margin: 0 auto;
+}
+
+.dashboard-grid{
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1.25);
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.dashboard-card{
+    background: transparent;
+    padding: calc(var(--spacing) * 1.1) 0;
+    border-radius: 0.25rem;
+    flex: 1 1 100%;
+}
+
+.dashboard-card h3 {
+    margin-bottom: 0.6rem;
+    padding-bottom: 0;
+    font-size: 1.05rem;
+    color: #111;
+}
+
+.card-body {
+    background: #fff;
+    padding: calc(var(--spacing) * 1);
+    border-radius: 0.4rem;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1rem;
+    font-size: 0.98rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    margin-top: 0.6rem;
+    transition: transform 0.12s ease, background-color 0.18s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:hover { background-color: var(--primary-hover); }
+
+.btn-danger { padding: 0.42rem 0.8rem; font-size: 0.9rem; background-color: #dc3545; color: #fff; }
+.btn-danger:hover, .btn-danger:focus { background-color: #b02a37; }
+
+.btn-view { padding: 0.42rem 0.8rem; font-size: 0.9rem; background-color: var(--primary-color); }
+.btn-view:hover, .btn-view:focus { background-color: var(--primary-hover); }
+
+.response-box {
+    margin-top: 1.5rem;
+    padding: calc(var(--spacing) * 0.9);
+    min-height: 3.5rem;
+    background: #f7fafc;
+    border-radius: 0.35rem;
+    color: #444;
+    word-wrap: break-word;
+}
+
+footer {
+    text-align: center;
+    padding: var(--spacing);
+    background-color: #222;
+    color: #fff;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.form-group input, 
+.form-group textarea {
+    padding: 0.8rem;
+    border: 0.08rem solid rgba(0,0,0,0.08);
+    border-radius: 0.4rem;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,86,179,0.08);
+    border-color: rgba(0,86,179,0.6);
+}
+
+.csv-textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 0.08rem solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.4rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    resize: vertical;
+    background: #fafafa;
+    color: var(--text-color);
+}
+.csv-textarea:focus { background: #fff; }
+
+.btn-file-pick {
+    margin-top: 0;
+    background: transparent;
+    color: var(--primary-color);
+    border: 0.09rem solid var(--primary-color);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+}
+.btn-file-pick:hover, .btn-file-pick:focus { background: var(--primary-color); color: #fff; }
+
+.or-divider {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+    margin: 0.5rem 0;
+}
+
+/* Autentificare */
+.auth-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1.25);
+    width: 100%;
+    margin-top: 1.5rem;
+    max-width: 680px; 
+    margin-left: auto; 
+    margin-right: auto;
+}
+.auth-wrapper .card-body { width: 100%; }
+
+.register-panel { display: none; }
+.login-panel { display: block; }
+#showRegister:checked ~ .auth-wrapper .register-panel { display: block; }
+#showRegister:checked ~ .auth-wrapper .login-panel { display: none; }
+
+.toggle-link { color: var(--primary-color); cursor: pointer; text-decoration: underline; }
+.toggle-link:hover { color: var(--primary-hover); }
+.toggle-note { margin-top: 0.5rem; font-size: 0.95rem; color: #555; }
+
+.auth-panel { background: transparent; padding: 0; }
+.auth-panel .card-body { background: #fff; padding: calc(var(--spacing) * 1); border-radius: 0.4rem; }
+.auth-panel h3 { margin-bottom: 0.35rem; font-size: 1.05rem; }
+
+.auth-message {
+    width: 100%; text-align: center; padding: 0.8rem; margin-bottom: 0.8rem;
+    border-radius: 0.3rem; font-weight: 600; display: none;
+}
+.msg-success { display: block; background-color: #e6f4ea; color: #14532b; }
+.msg-error { display: block; background-color: #fff1f2; color: #7f1d1d; }
+
+/* Liste si carduri sabloane/admin */
+
+#view-admin .card-body .form-group {
+    margin-bottom: 0.75rem;
+}
+
+.admin-list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 1rem;
+}
+
+.template-card-item {
+    background: #fff; padding: 1.2rem; border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.template-card-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+
+.template-info { display: flex; flex-direction: column; gap: 0.25rem; justify-content: center; }
+.template-info h4 { margin: 0; font-size: 1.1rem; color: var(--text-color); }
+.template-info span { font-size: 0.9rem; color: #666; }
+
+.template-actions, .admin-template-actions { display: flex; }
+.template-actions { justify-content: flex-start; align-items: center; gap: 8px; }
+.template-actions .btn { margin-top: 0; }
+
+.template-actions:not(.admin-template-actions) .btn-edit,
+.template-actions:not(.admin-template-actions) .btn-view-template {
+    padding: 0.5rem 1rem; background-color: var(--primary-color);
+    color: #fff; border: 1px solid var(--primary-color); font-weight: 600;
+    transition: opacity 0.2s ease-in-out;
+}
+.template-actions:not(.admin-template-actions) .btn-edit:hover,
+.template-actions:not(.admin-template-actions) .btn-view-template:hover { background-color: var(--primary-hover); color: #fff; }
+
+.admin-template-actions { flex-direction: column; gap: 0.45rem; align-items: flex-start; }
+.admin-template-actions .btn { margin-top: 0; width: 100%; }
+
+#view-templates .card-body, #view-admin .card-body {
+    background: transparent; border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 0.4rem; padding: 0.75rem;
+}
+#ownTemplatesList, #otherTemplatesList, #adminUsersList, #adminTemplatesList {
+    max-height: min(52vh, 34rem); overflow-y: auto; padding-right: 0.25rem; scrollbar-gutter: stable;
+}
+
+/* Modale */
+.modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55); }
+.modal-dialog {
+    position: relative; z-index: 1; width: min(92vw, 820px); max-height: 86vh; margin: 0;
+    background: #fff; border-radius: 0.75rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    display: flex; flex-direction: column;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.1rem; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.modal-header h3 { margin: 0; font-size: 1.05rem; }
+.btn-modal-close { margin-top: 0; padding: 0.45rem 0.85rem; background: #334155; }
+.btn-modal-close:hover { background: #1f2937; }
+.modal-body { padding: 1rem 1.1rem 1.1rem; overflow: auto; }
+#templatePreviewContent { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace; font-size: 0.9rem; color: #111827; }
+
+/* added */
+.templates-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.templates-header h2 {
+    margin: 0;
+}
+
+.template-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* butonul principal (edit/view) */
+.template-actions > .btn {
+    width: 100%;
+    margin-top: 0; 
+}
+
+.export-actions {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.export-actions .btn {
+    flex: 1;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.2rem;
+    margin-top: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#view-about {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+body:has(#view-about:not(.d-none)) {
+    overflow: hidden;
+}
+
+
+/* MEDIA QUERIES */
+
+/* 1. Ecrane mici (640px+) */
+@media only screen and (min-width: 40em) {
+
+}
+
+/* 2. Dispozitive Medii / Tablete (768px+) - Trecerea la PC Layout */
+@media only screen and (min-width: 48em) {
+    .hamburger-btn, .drawer-header { display: none; }
+    
+    .side-drawer {
+        position: static; width: auto; height: auto;
+        background: transparent; box-shadow: none;
+    }
+    
+    .side-drawer .tabs-list { flex-direction: row; padding: 0; gap: 0.5rem; }
+    
+    .tab-link { 
+        width: auto; padding: 0.35rem 0.6rem; 
+        font-size: 0.95rem; display: inline-block;
+    }
+
+    .topline-left { flex: 1; gap: 1rem;}
+    .topline-center { flex: 1; justify-content: center; }
+    .topline-right { flex: 1;}
+
+    .dashboard-grid { flex-direction: row; flex-wrap: wrap; }
+    .dashboard-card { flex: 1 1 48%; }
+    .auth-wrapper { flex-direction: row; }
+    .auth-panel { flex: 1 1 48%; }
+    .template-card-item { flex-direction: row; justify-content: space-between; align-items: center; }
+    .template-actions { justify-content: flex-end; }
+}
+
+/* Dispozitive mari / laptopuri (1024px+) */
+@media only screen and (min-width: 64em) {
+    .title-short { display: none; }
+    .title-long { display: inline; }
+}
+
+/* Cele mai mari ecrane (1280px+) */
+@media only screen and (min-width: 80em) {
+    main { max-width: 1200px; }
+}

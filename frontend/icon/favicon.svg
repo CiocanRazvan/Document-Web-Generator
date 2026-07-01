@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="card">
+      <rect width="100" height="100" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <rect width="100" height="100" rx="20" fill="#3a9fd4"/>
+
+  <g clip-path="url(#card)">
+    <path d="M0 20 Q20 5 30 50 Q40 90 10 100 Q-10 110 -5 60 Q0 30 0 20Z" fill="#5ec4b0" opacity="0.55"/>
+    <path d="M70 0 Q95 20 90 55 Q85 90 110 100 Q130 110 125 70 Q120 30 95 15 Q70 0 70 0Z" fill="#5ec4b0" opacity="0.55"/>
+  </g>
+
+  <text x="50" y="68" text-anchor="middle"
+        font-family="system-ui, sans-serif"
+        font-weight="700" font-size="38"
+        fill="#ffffff">DoG</text>
+</svg>

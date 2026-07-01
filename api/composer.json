@@ -1,0 +1,21 @@
+{
+    "name": "dog/api",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Dog\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Echipa DoG",
+            "email": "echipa@dog.ro"
+        }
+    ],
+    "require": {
+        "twig/twig": "^3.27",
+        "dompdf/dompdf": "^3.1",
+        "firebase/php-jwt": "^7.0"
+    }
+}

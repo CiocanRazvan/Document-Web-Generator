@@ -1,0 +1,7 @@
+factura_serie,factura_numar,factura_status,emitent_nume,emitent_cui,emitent_adresa,emitent_iban,client_nume,client_cui_cnp,client_adresa,client_email,produse,produse.prod_nume,produse.prod_cantitate,produse.prod_pret,produse.prod_valoare,factura_total_platit
+DOG,2024,platit,DogEngine SRL,RO12345678,"Str. Teilor 10, București",RO12TREZ3456789012345678,Client Alpha SRL,RO87654321,"Bd. Unirii 5, Cluj",contact@alpha.ro,,Servicii dezvoltare web,1,500,500,1100
+DOG,2024,platit,DogEngine SRL,RO12345678,"Str. Teilor 10, București",RO12TREZ3456789012345678,Client Alpha SRL,RO87654321,"Bd. Unirii 5, Cluj",contact@alpha.ro,,Mentenanta server,12,50,600,1100
+DOG,2025,neplatit,DogEngine SRL,RO12345678,"Str. Teilor 10, București",RO12TREZ3456789012345678,Beta Dev SRL,RO11223344,"Str. Mare 1, Iași",office@beta.ro,,Pachet SEO,1,300,300,300
+DOG,2026,platit,DogEngine SRL,RO12345678,"Str. Teilor 10, București",RO12TREZ3456789012345678,Gamma Tech SRL,RO55667788,"Calea Victoriei 20, București",contact@gamma.ro,,Consultanta IT,3,200,600,600
+DOG,2027,neplatit,DogEngine SRL,RO12345678,"Str. Teilor 10, București",RO12TREZ3456789012345678,Delta Solutions SRL,RO99887766,"Str. Independentei 7, Timișoara",info@delta.ro,,Dezvoltare aplicatie,1,1000,1000,1500
+DOG,2027,neplatit,DogEngine SRL,RO12345678,"Str. Teilor 10, București",RO12TREZ3456789012345678,Delta Solutions SRL,RO99887766,"Str. Independentei 7, Timișoara",info@delta.ro,,Testare QA,5,100,500,1500

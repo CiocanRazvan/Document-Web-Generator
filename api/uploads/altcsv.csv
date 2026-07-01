@@ -1,0 +1,4 @@
+produse,factura_status,factura_serie,factura_numar,emitent_nume,emitent_cui,emitent_adresa,emitent_iban,client_nume,client_cui_cnp,client_adresa,client_email,prod_nume,prod_cantitate,prod_pret,prod_valoare,factura_total_platit
+,platit,DOG,2024,DogEngine SRL,RO12345678,"Str. Teilor 10, Bucuresti",RO12TREZ3456789012345678,Client Alpha SRL,RO87654321,"Bd. Unirii 5, Cluj",contact@alpha.ro,Servicii dezvoltare web,1,500,500,1100
+,platit,DOG,2024,DogEngine SRL,RO12345678,"Str. Teilor 10, Bucuresti",RO12TREZ3456789012345678,Client Alpha SRL,RO87654321,"Bd. Unirii 5, Cluj",contact@alpha.ro,Mentenanta server,12,50,600,1100
+,neplatit,DOG,2025,DogEngine SRL,RO12345678,"Str. Teilor 10, Bucuresti",RO12TREZ3456789012345678,Beta Dev SRL,RO11223344,"Str. Mare 1, Iasi",office@beta.ro,Pachet SEO,1,300,300,300

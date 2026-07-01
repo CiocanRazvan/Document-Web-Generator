@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoG — Document Web Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="icon" type="image/svg+xml" href="icon/favicon.svg">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">Document Web Generator</div>
+        <ul class="nav-links">
+            <li><a href="#features">Funcționalități</a></li>
+            <li><a href="index.html" class="nav-cta">Intră în aplicație →</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Generează PDF-uri<br>din <em>șabloane</em><br>și date CSV</h1>
+            <p>Crează șabloane HTML, încarcă CSV-uri cu date și generează automat documente profesionale pentru fiecare rând.</p>
+            <div class="hero-actions">
+                <a href="index.html" class="btn-primary">▶ Deschide aplicația</a>
+                <a href="#how" class="btn-ghost">Cum funcționează?</a>
+            </div>
+        </div>
+
+        <div class="doc-mockup">
+            <div class="mockup-bar">
+                <div class="mockup-dot dot-r"></div>
+                <div class="mockup-dot dot-y"></div>
+                <div class="mockup-dot dot-g"></div>
+            </div>
+            <div><span class="ml-tag">&lt;adeverință&gt;</span></div>
+            <div>&nbsp;&nbsp;<span class="ml-key">nume:</span> <span class="ml-val">{{ nume }}</span></div>
+            <div>&nbsp;&nbsp;<span class="ml-key">prenume:</span> <span class="ml-val">{{ prenume }}</span></div>
+            <div>&nbsp;&nbsp;<span class="ml-key">funcție:</span> <span class="ml-val">{{ funcție }}</span></div>
+            <div><span class="ml-dim">─────────────────</span></div>
+            <div><span class="ml-tag">&lt;csv&gt;</span> <span class="ml-dim">3 rânduri detectate</span></div>
+            <div>&nbsp;&nbsp;<span class="ml-val">✔</span> document_1.pdf</div>
+            <div>&nbsp;&nbsp;<span class="ml-val">✔</span> document_2.pdf</div>
+            <div>&nbsp;&nbsp;<span class="ml-val">✔</span> document_3.pdf</div>
+            <div><span class="ml-tag">&lt;/adeverință&gt;</span></div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Tot ce ai nevoie pentru documente în masă</h2>
+        <p class="section-sub">O platformă simplă care transformă șabloane + date CSV în PDF-uri gata de distribuit.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Editor de șabloane</h3>
+                <p>Scrie sau încarcă șabloane HTML cu variabile dinamice. Editează oricând, salvează în baza de date.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Import CSV</h3>
+                <p>Lipești datele direct sau încarci un fișier .csv. Sistemul detectează automat coloanele necesare.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Generare automată PDF</h3>
+                <p>Un click și se generează câte un PDF pentru fiecare rând din CSV, populat cu variabilele din șablon.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Autentificare JWT</h3>
+                <p>Conturi de utilizator securizate. Fiecare user își administrează propriile șabloane, separat de ceilalți.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Panou de administrare</h3>
+                <p>Adminii pot vedea, filtra și sterge toți utilizatorii și toate machetele din sistem.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Acces la șabloane publice</h3>
+                <p>Vizualizează șabloanele create de alți utilizatori pentru a te inspira sau a le reutiliza.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how" id="how">
+        <h2>Cum funcționează</h2>
+
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Creează un cont</h3>
+                <p>Inregistrare rapidă cu email și parolă.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Definește un șablon</h3>
+                <p>Scrie HTML cu variabile dinamice, ex: <code>{{ nume }}</code></p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Incarcă datele CSV</h3>
+                <p>Pregatește un CSV cu headerele corespunzătoare variabilelor.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h3>Generează documentele</h3>
+                <p>Primești PDF-urile generate automat pentru fiecare persoană.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Gata să incepi?</h2>
+        <p>Crează-ti un cont și generează primul tău document în câteva minute.</p>
+        <a href="index.html" class="btn-primary">Incepe acum →</a>
+    </section>
+
+    <footer>
+        Document Web Generator
+    </footer>
+
+</body>
+</html>

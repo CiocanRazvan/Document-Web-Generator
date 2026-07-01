@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Task 2</title>
+    <style>
+        /* Aceasta este linia salvatoare pentru Dompdf și diacritice */
+        body {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <p>Documentul a fost generat în mod oficial la data de: {{ "now"|date("d/m/Y") }}</p>
+    <p>Data trimisă din sistem: {{ data_angajare|date("d/m/Y") }}</p>
+
+    <hr>
+
+    <p>
+        Angajatul {{ nume }} are un salariu de {{ salariu }} RON. <br>
+        {% if salariu > 8000 %}
+            <strong>Status:</strong> Are dreptul la mașină de serviciu (Salariu peste 8000).
+        {% else %}
+            <strong>Status:</strong> Nu are dreptul la mașină de serviciu (Salariu sub 8000).
+        {% endif %}
+    </p>
+</body>
+</html>
